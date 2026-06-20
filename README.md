@@ -131,7 +131,7 @@ Each node in this flow corresponds to a dedicated test Scenario. Failures at any
 ### Test Case Summary
 
 | Test ID | Module | Title | Priority | 
-|---|---|---|---|---|
+|---|---|---|---|
 | TC-LOGIN-001 | Authentication | Successful login with valid credentials | Critical | 
 | TC-LOGIN-002 | Authentication | Login rejection with invalid credentials | Critical | 
 | TC-SEARCH-001 | Search | Exact product name match | High |
