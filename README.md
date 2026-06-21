@@ -206,8 +206,8 @@ Each node in this flow corresponds to a dedicated test Scenario. Failures at any
 
 **Expected Result:**
 - The user remains on the `/login` page; no redirect occurs.
-- A validation error summary block is visible and contains the message: *"Login was unsuccessful. Please correct the errors and try again. The credentials provided are incorrect."*
-- No session cookies are set.
+- A validation error summary block is visible and contains the message: *"Login was unsuccessful. Please correct the errors and try again.
+No customer account found"*
 
 **Pass/Fail Criteria:** PASS if error banner is visible and URL remains `/login`. FAIL if the user is redirected or no error is shown.
 
