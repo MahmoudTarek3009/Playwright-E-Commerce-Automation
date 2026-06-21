@@ -1,7 +1,7 @@
 const {test, expect} = require('@playwright/test');
 const {POManager} = require ('../PageObjects/POManager');
 
-// ─── Test Data ───────────────────────────────────────────────────────────────
+// Test Data 
 const VALID_USER = {
   email: 'mn0@gmail.com',  
   password: 'mn0@gmail.com',        
@@ -36,7 +36,7 @@ test('TC-LOGIN-001 | Successful login with valid credentials', async ({page})=>
  });
 
  
- test.only('TC-LOGIN-002 | Login rejection with invalid credentials', async ({page})=>
+ test('TC-LOGIN-002 | Login rejection with invalid credentials', async ({page})=>
  {
  
   const poManager  = new POManager(page);

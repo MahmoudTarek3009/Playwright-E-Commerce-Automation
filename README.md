@@ -237,7 +237,7 @@ No customer account found"*
 
 | Step | Action | Expected Outcome |
 |---|---|---|
-| 1 | Click the search input (`#small-searchterms`) in the top navigation | Input receives focus |
+| 1 | Click the search input in the top navigation | Input receives focus |
 | 2 | Type `"Build your own cheap computer"` | Text appears in the input field |
 | 3 | Press Enter or click the Search button | Search executes and results page loads |
 
@@ -268,15 +268,15 @@ No customer account found"*
 
 | Step | Action | Expected Outcome |
 |---|---|---|
-| 1 | Enter the keyword `"Laptop"` in the top search bar | Text appears in the input field |
+| 1 | Enter the keyword `"diamon"` in the top search bar | Text appears in the input field |
 | 2 | Click the Search button or press Enter | Results page loads |
 
 **Expected Result:**
 - The results grid displays one or more product cards.
-- Every returned product title contains the substring "Laptop" (case-insensitive).
+- Every returned product title contains the substring "diamon" (case-insensitive).
 - No unrelated products appear in the result set.
 
-**Pass/Fail Criteria:** PASS if all visible product titles contain "Laptop". FAIL if the result set is empty or contains unrelated products.
+**Pass/Fail Criteria:** PASS if all visible product titles contain "diamon". FAIL if the result set is empty or contains unrelated products.
 
 ---
 
@@ -297,15 +297,15 @@ No customer account found"*
 
 | Step | Action | Expected Outcome |
 |---|---|---|
-| 1 | Enter `"Book"` in the search query input | Text is entered |
+| 1 | Enter `"phone"` in the search query input | Text is entered |
 | 2 | Check the "Advanced search" checkbox | Advanced filters panel expands |
-| 3 | Select "Books" from the Category dropdown (`#Cid`) | Category is selected |
+| 3 | Select "Electronics" from the Category dropdown | Category is selected |
 | 4 | Check "Automatically search sub categories" | Checkbox is checked |
 | 5 | Click the Search button | Results page loads with filters applied |
 
 **Expected Result:**
-- Only products belonging to the "Books" category are returned.
-- All result titles are relevant to the "Book" keyword.
+- Only products belonging to the "Electronics" category are returned.
+- All result titles are relevant to the "phone" keyword.
 - Sub-category items are included in the result set where applicable.
 
 **Pass/Fail Criteria:** PASS if results are scoped to the Books category. FAIL if products from unrelated categories appear in results.
