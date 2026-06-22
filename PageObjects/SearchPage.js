@@ -18,6 +18,14 @@ class SearchPage{
         this.searchBtn = page.locator('form').filter({ hasText: 'Search keyword: Advanced' }).getByRole('button');
         this.breadcrumbItems = page.locator('.breadcrumb li span[itemprop="title"]');
         this.currentItem = page.locator('.breadcrumb strong.current-item');
+        this.addToCartButtons = this.searchResultItems.locator('.product-box-add-to-cart-button');
+
+        this.cartLink         = page.locator('.header-links').getByRole('link', { name: 'Shopping cart' });
+        this.cartQtyBadge     = page.locator('.header-links .cart-qty');
+
+        this.notificationBar  = page.locator('#bar-notification');
+        this.notificationMsg  = page.locator('#bar-notification p');
+        this.notificationClose = page.locator('#bar-notification .close');
 
 
     }
@@ -80,6 +88,39 @@ async verifyProductsBelongToCategory(expectedCategory) {
     await this.searchResult.first().waitFor({ state: 'visible' });
   }
 }
+
+
+async addFirstResultToCart() {
+  await this.searchResult.first().waitFor({ state: 'visible' });
+
+  const count = await this.searchResultItems.count();
+  expect(count, 'Expected at least one search result to add to cart').toBeGreaterThan(0);
+  await this.searchResultItems.first()
+    .locator('.product-box-add-to-cart-button')
+    .click();
+}
+
+
+  async waitForSuccessNotification() {
+    await this.notificationBar.waitFor({ state: 'visible' });
+  }
+
+  async getNotificationText() {
+    await this.notificationBar.waitFor({ state: 'visible' });
+    return (await this.notificationMsg.innerText()).trim();
+  }
+
+
+  async verifyCartBadgeCount(expectedCount) {
+    await expect(
+      this.cartQtyBadge,
+      `Expected cart badge to show (${expectedCount})`
+    ).toHaveText(`(${expectedCount})`);
+  }
+  async navigateToCart() {
+    await this.cartLink.click();
+  }
+
 }
 
 module.exports = {SearchPage};

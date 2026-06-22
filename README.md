@@ -328,14 +328,14 @@ No customer account found"*
 | **Automated** | Yes |
 
 **Preconditions:**
-- User is browsing the Books category page (`/books`).
+- User is browsing a Book through search functionality.
 - Cart is currently empty (count badge shows `(0)`).
 
 **Test Steps:**
 
 | Step | Action | Expected Outcome |
 |---|---|---|
-| 1 | Locate the product card for "Computing and Internet" | Product card is visible |
+| 1 | Search for the product card for "Computing and Internet" | Product card is visible |
 | 2 | Click the "Add to cart" button on that product card | Request is submitted |
 
 **Expected Result:**
@@ -363,7 +363,7 @@ No customer account found"*
 
 | Step | Action | Expected Outcome |
 |---|---|---|
-| 1 | Navigate to the Cart page (`/cart`) | Cart page loads |
+| 1 | Navigate to the Cart page | Cart page loads |
 | 2 | Inspect each column of the cart item row | Values are correct and consistent |
 
 **Expected Result:**
