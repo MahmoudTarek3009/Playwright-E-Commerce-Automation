@@ -1,8 +1,11 @@
 
 # Playwright
 node_modules/
-/test-results/
-/playwright-report/
+test-results/*
+!test-results/.gitkeep
+playwright-report/*
+!playwright-report/.gitkeep
+
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
