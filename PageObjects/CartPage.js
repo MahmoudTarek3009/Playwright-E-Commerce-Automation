@@ -19,6 +19,9 @@ class CartPage {
     this.orderSubtotal    = page.locator('.cart-total .product-price').nth(0);
     this.orderTotal       = page.getByRole('row', { name: 'Total: 10.00', exact: true }).getByRole('strong');
 
+    this.tosCheckbox      = page.locator('#termsofservice');
+    this.checkoutBtn      = page.locator('#checkout');
+
   }
 
 
@@ -69,6 +72,13 @@ class CartPage {
       `Order subtotal mismatch — expected ${expectedSubtotal}, got ${actualOrderSubtotal}`
     ).toBe(expectedSubtotal);
   }
+
+    async acceptTermsAndCheckout() {
+    await this.tosCheckbox.check();
+    await expect(this.tosCheckbox).toBeChecked();
+    await this.checkoutBtn.click();
+  }
+
 }
 
 module.exports = { CartPage };

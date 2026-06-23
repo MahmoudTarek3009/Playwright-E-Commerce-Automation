@@ -8,7 +8,7 @@ const CART_DATA = {
   expectedQty: 1,
   successMessage: 'The product has been added to your shopping cart',
 };
-test.only('TC-CART-001 | Add item and verify cart badge update', async ({page})=>
+test('TC-CART-001 | Add item and verify cart badge update', async ({page})=>
  {
  
   const poManager  = new POManager(page);

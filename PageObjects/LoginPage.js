@@ -26,6 +26,7 @@ class LoginPage{
         await this.loginBtn.click();
 
     }
+
 }
 
 module.exports = {LoginPage};

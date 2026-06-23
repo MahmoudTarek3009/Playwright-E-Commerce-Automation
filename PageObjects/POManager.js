@@ -2,6 +2,7 @@ const {HomePage} = require ('./HomePage');
 const {SearchPage} = require ('./SearchPage');
 const {LoginPage} =  require ('./LoginPage');
 const {CartPage} = require ('./CartPage');
+const {CheckoutPage} = require ('./CheckoutPage');
 
 class POManager {
     constructor (page){
@@ -10,6 +11,7 @@ class POManager {
         this.SearchPage = new SearchPage(this.page);
         this.LoginPage = new LoginPage(this.page);
         this.CartPage = new CartPage(this.page);
+        this.CheckoutPage = new CheckoutPage(this.page);
     }
     
     
@@ -29,6 +31,10 @@ getLoginPage()
 getCartPage()
 {
     return this.CartPage;
+}
+getCheckoutPage()
+{
+    return this.CheckoutPage;
 }
 }
 module.exports = {POManager};
