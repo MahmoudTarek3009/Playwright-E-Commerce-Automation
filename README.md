@@ -424,6 +424,30 @@ The cart page displays a row for "Computing and Internet" with all of the follow
 
 ### 6.1 How to Run
 
+**Prerequisites:** Node.js `v18.20.4`
+
+#### Step 1 — Install Node.js v18.20.4
+
+**Option A: Using nvm (recommended)**
+
+```bash
+# Install nvm (if not already installed)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+# Restart your terminal, then install and use the required version
+nvm install 18.20.4
+nvm use 18.20.4
+
+# Verify
+node --version   # should print v18.20.4
+```
+
+**Option B: Direct download**
+
+Download the Node.js `v18.20.4` installer for your OS from the [official Node.js releases page](https://nodejs.org/en/download/releases) and follow the installer instructions.
+
+#### Step 2 — Install dependencies and run
+
 ```bash
 # Install dependencies
 npm install
