@@ -22,8 +22,7 @@
 5. [Test Cases Specification](#5-test-cases-specification)
 6. [Test Execution & Reporting Strategy](#6-test-execution--reporting-strategy)
 7. [Defect Management](#7-defect-management)
-8. [CI/CD & Cloud Execution Plan](#8-cicd--cloud-execution-plan)
-9. [Risks & Mitigations](#9-risks--mitigations)
+8. [Risks & Mitigations](#8-risks--mitigations)
 
 ---
 
@@ -37,7 +36,7 @@ The primary objectives are to:
 
 - Detect functional regressions before they reach production.
 - Reduce manual regression effort by automating stable, high-frequency flows.
-- Provide stakeholders with transparent, artifact-backed quality gates on every build.
+- Provide stakeholders with transparent, artifact-backed quality gates on every release.
 
 ### 1.2 Automation Tool Rationale: Playwright
 
@@ -448,7 +447,7 @@ The following metrics are tracked per execution cycle:
 | Execution time (full suite) | ≤ 10 minutes |
 | Flaky test rate | ≤ 2% |
 
-Any run that breaches a P1 target threshold automatically blocks the deployment pipeline and triggers a QA notification.
+Any run that breaches a P1 target threshold must be investigated and resolved before the next test cycle proceeds.
 
 ---
 
@@ -474,25 +473,14 @@ New  ──>  Assigned  ──>  In Progress  ──>  Fixed  ──>  Re-Test  
 
 ---
 
-## 8. CI/CD & Cloud Execution Plan
+## 8. Risks & Mitigations
 
-### 8.1 GitHub Actions Pipeline
-
-All test runs are triggered automatically via GitHub Actions on pull request and merge events. The workflow below provides a reference configuration:
-
-### 8.2 Parallel & Cross-Browser Execution
-
-Playwright's worker model distributes tests across browser projects simultaneously, reducing total suite execution time significantly compared to sequential runs.
-
-### 8.3 Reporting & Stakeholder Visibility
-
-Upon completion of each cloud run, the following are published to the central reporting dashboard:
-
-- Execution video recordings per test
-- Playwright HTML report with embedded trace files
-- Pass/fail summary by browser, module, and test ID
-- Trend comparison against previous build results
-
-This provides project owners, product managers, and engineering leads with a single authoritative source of quality data for each release.
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Target application downtime or environment instability | Medium | High | Add a pre-test health check confirming the homepage returns 200 before the suite begins |
+| Test account or seed data missing | Medium | Critical | Provision dedicated test credentials and verify them as part of the entry criteria checklist |
+| Flaky tests caused by slow element rendering | Low | Medium | Rely on Playwright's auto-wait engine; set a generous global timeout in `playwright.config.ts` |
+| Cross-browser inconsistencies in UI behaviour | Low | Medium | Run the suite against all three browser projects (Chromium, Firefox, WebKit) and triage failures per browser |
+| Checkout flow changes breaking the E2E test | Medium | High | Scope selectors to stable attributes (e.g., `data-testid`) rather than text or positional locators |
 
 ---
