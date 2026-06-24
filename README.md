@@ -20,7 +20,7 @@
 3. [Entry & Exit Criteria](#3-entry--exit-criteria)
 4. [Test Plan Architecture & System Flow](#4-test-plan-architecture--system-flow)
 5. [Test Cases Specification](#5-test-cases-specification)
-6. [Test Execution & Reporting Strategy](#6-test-execution--reporting-strategy)
+6. [Test Execution & Reporting Strategy](#6-test-execution--reporting-strategy) — [How to Run](#61-how-to-run)
 7. [Defect Management](#7-defect-management)
 8. [Risks & Mitigations](#8-risks--mitigations)
 
@@ -422,12 +422,37 @@ The cart page displays a row for "Computing and Internet" with all of the follow
 
 ## 6. Test Execution & Reporting Strategy
 
-### 6.1 Playwright Configuration
+### 6.1 How to Run
+
+```bash
+# Install dependencies
+npm install
+
+# Install Playwright browser binaries
+npx playwright install
+
+# Run the full test suite (all spec files, Chromium)
+npx playwright test
+
+# Run a specific test suite
+npx playwright test tests/01-TS-LOGIN.spec.js
+npx playwright test tests/02-TS-SEARCH.spec.js
+npx playwright test tests/03-TS-CART.spec.js
+npx playwright test tests/04-TS-CHCK.spec.js
+
+# Run in headed mode (browser visible)
+npx playwright test --headed
+
+# Open the HTML report after a run
+npx playwright show-report
+```
+
+### 6.2 Playwright Configuration
 
 The core settings governing artifact capture on failure while testing on three different browsers in parallel:
 
 
-### 6.2 Native HTML Report
+### 6.3 Native HTML Report
 
 After every run, Playwright generates a self-contained HTML report (`playwright-report/index.html`) which includes:
 
@@ -436,7 +461,7 @@ After every run, Playwright generates a self-contained HTML report (`playwright-
 - **Embedded Trace Viewer** allowing stakeholders to step through each action, inspect the DOM state at any point, review console logs, and examine network requests — all without requiring local environment setup.
 
 
-### 6.3 Metrics & Quality Gates
+### 6.4 Metrics & Quality Gates
 
 The following metrics are tracked per execution cycle:
 
